@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Data you can download again
+data/raw/
+data/export/
+
+# AI error file: holds Guardian text, keep it local
+ai/task_a_errors.csv
+
+# dbt build output
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# AI-tool folders and files
+.claude/
+.agents/
+.mcp.json
+skills-lock.json
+.user.yml
+
+# Editors and OS
+.vscode/
+.DS_Store
