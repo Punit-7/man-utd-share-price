@@ -16,3 +16,7 @@ models:
     columns:
       - name: article_id
         data_tests: [unique, not_null]
+  - name: fct_ai_match_reports
+    columns:
+      - name: article_id
+        data_tests: [unique, not_null]
