@@ -1,4 +1,5 @@
 """Download daily prices for Manchester United plc and the S&P 500."""
+
 from pathlib import Path
 
 import pandas as pd
@@ -12,8 +13,13 @@ OUT = Path("data/raw/prices.csv")
 def main():
     frames = []
     for ticker in TICKERS:
-        df = yf.download(ticker, start=START, auto_adjust=False,
-                         progress=False, multi_level_index=False)
+        df = yf.download(
+            ticker,
+            start=START,
+            auto_adjust=False,
+            progress=False,
+            multi_level_index=False,
+        )
         df = df.reset_index()
         df["ticker"] = ticker
         frames.append(df)

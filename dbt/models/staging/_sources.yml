@@ -1,0 +1,11 @@
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: prices
+      - name: matches
+      - name: headlines
+  - name: ai
+    schema: ai
+    tables:
+      - name: llm_outputs

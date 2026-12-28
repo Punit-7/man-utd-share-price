@@ -1,0 +1,22 @@
+models:
+  - name: stg_prices
+    columns:
+      - name: series
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['manu', 'sp500']
+  - name: stg_matches
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['W', 'D', 'L']
+  - name: stg_headlines
+    columns:
+      - name: article_id
+        data_tests: [unique, not_null]

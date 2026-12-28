@@ -1,4 +1,5 @@
 """Download Guardian articles tagged Manchester United."""
+
 import os
 import time
 from pathlib import Path
@@ -33,14 +34,16 @@ def to_rows(results):
     rows = []
     for item in results:
         tones = [tag["id"] for tag in item.get("tags", [])]
-        rows.append({
-            "article_id": item["id"],
-            "published_at": item["webPublicationDate"],
-            "headline": item["webTitle"],
-            "trail_text": item.get("fields", {}).get("trailText"),
-            "is_match_report": "tone/matchreports" in tones,
-            "url": item["webUrl"],
-        })
+        rows.append(
+            {
+                "article_id": item["id"],
+                "published_at": item["webPublicationDate"],
+                "headline": item["webTitle"],
+                "trail_text": item.get("fields", {}).get("trailText"),
+                "is_match_report": "tone/matchreports" in tones,
+                "url": item["webUrl"],
+            }
+        )
     return rows
 
 

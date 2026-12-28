@@ -1,12 +1,23 @@
 """Download Premier League results and odds from football-data.co.uk."""
+
 from pathlib import Path
 
 import pandas as pd
 
 URL = "https://www.football-data.co.uk/mmz4281/{code}/E0.csv"
 OUT = Path("data/raw/matches.csv")
-KEEP = ["Date", "Time", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR",
-        "B365H", "B365D", "B365A"]
+KEEP = [
+    "Date",
+    "Time",
+    "HomeTeam",
+    "AwayTeam",
+    "FTHG",
+    "FTAG",
+    "FTR",
+    "B365H",
+    "B365D",
+    "B365A",
+]
 
 
 def season_code(start_year):

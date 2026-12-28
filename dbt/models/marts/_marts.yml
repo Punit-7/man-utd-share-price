@@ -1,0 +1,18 @@
+models:
+  - name: fct_match_reaction
+    description: One row per United Premier League match with the next trading day's share move.
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: reaction_date
+        data_tests: [not_null]
+      - name: abnormal_return
+        data_tests: [not_null]
+  - name: fct_daily_returns
+    columns:
+      - name: trade_date
+        data_tests: [unique, not_null]
+  - name: fct_headline_day
+    columns:
+      - name: article_id
+        data_tests: [unique, not_null]

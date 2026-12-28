@@ -1,4 +1,5 @@
 """Data checks. Each function returns (good_rows, rejected_rows)."""
+
 import pandas as pd
 
 
@@ -8,23 +9,35 @@ def split_rejects(df, rules, source):
     for name, broken in rules.items():
         reason = reason.mask(broken & reason.isna(), name)
     bad = reason.notna()
-    rejects = pd.DataFrame({
-        "source": source,
-        "reason": reason[bad],
-        "row_data": [row.to_json() for _, row in df[bad].astype(str).iterrows()],
-    }, index=df.index[bad])
+    rejects = pd.DataFrame(
+        {
+            "source": source,
+            "reason": reason[bad],
+            "row_data": [row.to_json() for _, row in df[bad].astype(str).iterrows()],
+        },
+        index=df.index[bad],
+    )
     return df[~bad].copy(), rejects
 
 
 def tidy_matches(raw):
-    df = raw.rename(columns={
-        "Date": "match_date", "Time": "kickoff",
-        "HomeTeam": "home_team", "AwayTeam": "away_team",
-        "FTHG": "home_goals", "FTAG": "away_goals", "FTR": "full_time_result",
-        "B365H": "odds_home", "B365D": "odds_draw", "B365A": "odds_away",
-    })
-    df["match_date"] = pd.to_datetime(df["match_date"], format="mixed",
-                                      dayfirst=True, errors="coerce").dt.date
+    df = raw.rename(
+        columns={
+            "Date": "match_date",
+            "Time": "kickoff",
+            "HomeTeam": "home_team",
+            "AwayTeam": "away_team",
+            "FTHG": "home_goals",
+            "FTAG": "away_goals",
+            "FTR": "full_time_result",
+            "B365H": "odds_home",
+            "B365D": "odds_draw",
+            "B365A": "odds_away",
+        }
+    )
+    df["match_date"] = pd.to_datetime(
+        df["match_date"], format="mixed", dayfirst=True, errors="coerce"
+    ).dt.date
     return df
 
 
@@ -46,10 +59,17 @@ def check_matches(df):
 
 
 def tidy_prices(raw):
-    df = raw.rename(columns={
-        "Date": "trade_date", "Open": "open", "High": "high", "Low": "low",
-        "Close": "close", "Adj Close": "adj_close", "Volume": "volume",
-    })
+    df = raw.rename(
+        columns={
+            "Date": "trade_date",
+            "Open": "open",
+            "High": "high",
+            "Low": "low",
+            "Close": "close",
+            "Adj Close": "adj_close",
+            "Volume": "volume",
+        }
+    )
     df["trade_date"] = pd.to_datetime(df["trade_date"]).dt.date
     return df
 
