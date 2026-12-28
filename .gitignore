@@ -31,3 +31,5 @@ skills-lock.json
 # Editors and OS
 .vscode/
 .DS_Store
+# Field guide: private study notes, not for the repo
+.field-guide/
