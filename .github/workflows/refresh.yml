@@ -1,0 +1,48 @@
+name: refresh
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"   # 22:30 UTC, Monday to Friday, after the NYSE closes
+  workflow_dispatch:          # adds a "Run workflow" button
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PGHOST: ${{ secrets.PGHOST }}
+      PGUSER: ${{ secrets.PGUSER }}
+      PGPASSWORD: ${{ secrets.PGPASSWORD }}
+      PGDATABASE: ${{ secrets.PGDATABASE }}
+      PGPORT: "5432"
+      PGSSLMODE: require
+      GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+      OLLAMA_MODEL: llama3.2:3b
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch
+        run: |
+          python ingest/fetch_prices.py
+          python ingest/fetch_matches.py
+          python ingest/fetch_headlines.py
+      - name: Check and load
+        run: python ingest/load.py
+      - name: Build models
+        run: dbt build --project-dir dbt --profiles-dir dbt
+      - name: Start the local AI model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &)
+          sleep 5
+          ollama pull "$OLLAMA_MODEL"
+      - name: Run AI on new articles only
+        run: |
+          python ai/read_match_reports.py
+          python ai/rate_tone.py   # uses START_DATE in the script, the same date as your PC run
+      - name: Rebuild marts with AI results
+        run: dbt build --project-dir dbt --profiles-dir dbt --select marts

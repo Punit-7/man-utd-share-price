@@ -1,0 +1,22 @@
+# Look of the app. Streamlit reads this file when the app starts.
+[theme]
+base = "dark"
+primaryColor = "#f0202f"
+redColor = "#c8102e"
+backgroundColor = "#0b0b0c"
+secondaryBackgroundColor = "#181516"
+textColor = "#f4f1f0"
+borderColor = "#4a4243"
+showWidgetBorder = true
+baseRadius = "small"
+baseFontSize = 16
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+headingFont = "IBM Plex Sans Condensed:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+chartCategoricalColors = ["#f4f1f0", "#85797a", "#f0202f"]
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

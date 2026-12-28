@@ -1,9 +1,9 @@
 """Score both AI tasks against ground truth we already have. No hand labels."""
+
 import pandas as pd
+from llm import engine
 from scipy.stats import spearmanr
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-
-from llm import engine
 
 
 def keyword_result(text):
@@ -19,7 +19,9 @@ def keyword_result(text):
 
 
 def task_a():
-    df = pd.read_sql("select * from marts.fct_ai_match_reports where split = 'test'", engine)
+    df = pd.read_sql(
+        "select * from marts.fct_ai_match_reports where split = 'test'", engine
+    )
     df["text"] = df["headline"] + " " + df["trail_text"].fillna("")
     df["baseline"] = df["text"].map(keyword_result)
     n = len(df)
@@ -32,24 +34,33 @@ def task_a():
     print(pd.crosstab(df["true_result"], df["ai_result"], margins=True))
     wrong = df[(df["ai_result"] != df["true_result"]) & (df["ai_result"] != "U")]
     wrong[["match_date", "opponent", "true_result", "ai_result", "headline"]].to_csv(
-        "ai/task_a_errors.csv", index=False)
+        "ai/task_a_errors.csv", index=False
+    )
     print(f"  {len(wrong)} wrong answers saved to ai/task_a_errors.csv")
 
 
 def task_b():
     day = pd.read_sql("select * from marts.fct_ai_headline_tone", engine)
-    heads = pd.read_sql("select reaction_date, headline from marts.fct_headline_day", engine)
+    heads = pd.read_sql(
+        "select reaction_date, headline from marts.fct_headline_day", engine
+    )
     vader = SentimentIntensityAnalyzer()
-    heads["vader"] = heads["headline"].map(lambda h: vader.polarity_scores(h)["compound"])
-    day = day.merge(heads.groupby("reaction_date", as_index=False)["vader"].mean(),
-                    on="reaction_date")
+    heads["vader"] = heads["headline"].map(
+        lambda h: vader.polarity_scores(h)["compound"]
+    )
+    day = day.merge(
+        heads.groupby("reaction_date", as_index=False)["vader"].mean(),
+        on="reaction_date",
+    )
     print("Task B: does headline tone line up with the share move?")
     for col in ["avg_tone", "vader"]:
         sub = day[day[col] != 0]
         hit = ((sub[col] > 0) == (sub["abnormal_return"] > 0)).mean()
         rho, p = spearmanr(day[col], day["abnormal_return"])
-        print(f"  {col:9s} days={len(sub):5d}  same direction={hit:.1%}  "
-              f"Spearman rho={rho:+.3f} (p={p:.3f})")
+        print(
+            f"  {col:9s} days={len(sub):5d}  same direction={hit:.1%}  "
+            f"Spearman rho={rho:+.3f} (p={p:.3f})"
+        )
     print("  A coin flip gets about 50% on direction.")
 
 
