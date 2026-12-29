@@ -1,6 +1,6 @@
 # Do Manchester United's results move its share price?
 
-**Live app:** https://man-utd-share-price.streamlit.app/ · **Notebook:** [docs/eda.html](docs/eda.html) (served at https://punit-7.github.io/man-utd-share-price/eda.html once GitHub Pages is on)
+**Live app:** https://man-utd-share-price.streamlit.app/ · **Notebook:** [docs/eda.html](docs/eda.html) (served at https://punit-7.github.io/man-utd-share-price/eda.html)
 
 I linked every Premier League match from August 2012 to December 2026 (549 matches) to the next
 trading day's move in Manchester United plc's shares (NYSE: MANU), net of the S&P 500.
