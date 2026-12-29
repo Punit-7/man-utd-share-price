@@ -1,19 +1,19 @@
 # Do Manchester United's results move its share price?
 
-**Live app:** not deployed yet · **Notebook:** [docs/eda.html](docs/eda.html) (served at https://punit-7.github.io/man-utd-share-price/eda.html once GitHub Pages is on)
+**Live app:** https://man-utd-share-price.streamlit.app/ · **Notebook:** [docs/eda.html](docs/eda.html) (served at https://punit-7.github.io/man-utd-share-price/eda.html once GitHub Pages is on)
 
-I linked every Premier League match from August 2012 to December 2026 (548 matches) to the next
+I linked every Premier League match from August 2012 to December 2026 (549 matches) to the next
 trading day's move in Manchester United plc's shares (NYSE: MANU), net of the S&P 500.
-Six matches share a reaction day with another match, so the findings use the other 542.
+Six matches share a reaction day with another match, so the findings use the other 543.
 
 ## Findings
-1. After a loss, the share moved -0.44% vs the market on average (95% CI -0.85% to -0.10%, n = 140).
-2. After a win: -0.01% (95% CI -0.29% to +0.27%, n = 273). Welch t-test, loss vs win: p = 0.069.
+1. After a loss, the share moved -0.44% vs the market on average (95% CI -0.83% to -0.10%, n = 140).
+2. After a win: -0.02% (95% CI -0.31% to +0.25%, n = 274). Welch t-test, loss vs win: p = 0.076.
    One day drives part of the loss result: without the -17.8% day after Arsenal (3 Sep 2023),
-   losses average -0.32% and p rises to 0.13. This is an association, not proof of cause.
-3. A local AI model (Llama 3.2 3B) read the result correctly from 351 of 367 Guardian
-   match reports in the test seasons (keyword rules: 243 of 367). Headline tone matched the share
-   move's direction on 47.2% of 360 days (VADER: 48.5%; coin flip: 50%).
+   losses average -0.32% and p rises to 0.14. This is an association, not proof of cause.
+3. A local AI model (Llama 3.2 3B) read the result correctly from 352 of 368 Guardian
+   match reports in the test seasons (keyword rules: 244 of 368). Headline tone matched the share
+   move's direction on 47.1% of 361 days (VADER: 48.4%; coin flip: 50%).
 
 ## Where the AI is wrong
 - 10 of 14 mistakes: draws read as losses, mostly headlines about a late equaliser.
